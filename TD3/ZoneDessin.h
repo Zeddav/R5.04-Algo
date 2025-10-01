@@ -35,6 +35,10 @@ public:
     bool operator<(const PEG& pEG ) const{
         return (*(this->m_constBase)) < (*(pEG.m_constBase));
     }
+
+    bool operator>(const PEG& pEG ) const{
+        return (*(this->m_constBase)) > (*(pEG.m_constBase));
+    }
 };
 
 

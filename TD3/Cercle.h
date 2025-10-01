@@ -32,6 +32,9 @@ public:
     bool operator<(const ElementGraphique & opD) const;
     bool operator<(const Cercle& opD) const;
 
+    bool operator>(const ElementGraphique & opD) const;
+    bool operator>(const Cercle& opD) const;
+
 };
 
 #endif

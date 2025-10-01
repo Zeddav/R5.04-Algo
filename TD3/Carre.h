@@ -31,6 +31,10 @@ public:
     bool operator==(const ElementGraphique & ) const;
     bool operator<(const Carre& ) const;
     bool operator<(const ElementGraphique & ) const;
+
+
+    bool operator>(const Carre& ) const;
+    bool operator>(const ElementGraphique & ) const;
 };
 
 #endif

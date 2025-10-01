@@ -59,3 +59,18 @@ bool Point::operator<(const Point& opD) const
     }
     return this->m_y < opD.m_y;
 }
+
+
+
+bool Point::operator>(const Point& opD) const
+{
+    if (this->m_x > opD.m_x)
+    {
+        return true;
+    }
+    if (this->m_x < opD.m_x)
+    {
+        return false;
+    }
+    return this->m_y > opD.m_y;
+}

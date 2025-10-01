@@ -84,3 +84,32 @@ bool Cercle::operator<(const ElementGraphique & opD) const
  }
  return (typeid(*this).name() < typeid(opD).name());
 }
+
+
+
+
+
+bool Cercle::operator>(const Cercle& opD) const
+{
+    if (this->ElementGraphique::operator<(opD))
+    {
+        return true;
+    }
+    if (this->ElementGraphique::operator==(opD))
+    {
+        if (this->rayon() > opD.rayon())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Cercle::operator>(const ElementGraphique & opD) const
+{
+ if (typeid(opD) == typeid(*this))
+ {
+ return ((*this) > static_cast<const Cercle &> (opD));
+ }
+ return (typeid(*this).name() > typeid(opD).name());
+}

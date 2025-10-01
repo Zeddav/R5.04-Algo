@@ -71,12 +71,38 @@ bool Carre::operator<(const Carre& opD) const
     return false;
 }
 
-bool Carre::operator<(const ElementGraphique & opD) const
+bool Carre::operator<(const ElementGraphique& opD) const
 {
- if (typeid(opD) == typeid(*this))
- {
- //return ((*this) < (Carre &) opD);
- return ((*this) < static_cast<const Carre &> (opD));
- }
- return (typeid(*this).name() < typeid(opD).name());
+    if (typeid(opD) == typeid(*this))
+    {
+        // return ((*this) < (Carre &) opD);
+        return ((*this) < static_cast<const Carre&>(opD));
+    }
+    return (typeid(*this).name() < typeid(opD).name());
+}
+
+bool Carre::operator>(const Carre& opD) const
+{
+    if (this->ElementGraphique::operator<(opD))
+    {
+        return true;
+    }
+    if (this->ElementGraphique::operator==(opD))
+    {
+        if (this->cote() > opD.cote())
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Carre::operator>(const ElementGraphique& opD) const
+{
+    if (typeid(opD) == typeid(*this))
+    {
+        // return ((*this) < (Carre &) opD);
+        return ((*this) > static_cast<const Carre&>(opD));
+    }
+    return (typeid(*this).name() > typeid(opD).name());
 }

@@ -44,3 +44,9 @@ bool ElementGraphique::operator<(const ElementGraphique& opD) const
 {
     return ((*this).m_point < opD.m_point);
 }
+
+
+bool ElementGraphique::operator>(const ElementGraphique& opD) const
+{
+    return ((*this).m_point > opD.m_point);
+}

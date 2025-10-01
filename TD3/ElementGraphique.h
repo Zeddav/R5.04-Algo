@@ -27,6 +27,8 @@ public:
     bool operator==(const ElementGraphique&) const; // methode const qd modfie pas l'instance
     bool operator<(const ElementGraphique& ) const;
 
+    bool operator>(const ElementGraphique& ) const;
+
 };
 
 
