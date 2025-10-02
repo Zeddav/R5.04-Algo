@@ -211,9 +211,7 @@ void ZoneDessin<T>::eraseFirst(const T& elt)
 template <typename T>
 void ZoneDessin<T>::eraseAll(const T& elt)
 {
-
-    auto range = m_elements.equal_range(elt); //in sets datas are sorted
-    m_elements.erase(range.first, range.second);
+    m_elements.erase(elt);
 }
 
 #endif
