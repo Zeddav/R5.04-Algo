@@ -24,10 +24,10 @@ public:
 
     friend std::ostream& operator<<(std::ostream&, const ElementGraphique&);
 
-    bool operator==(const ElementGraphique&) const; // methode const qd modfie pas l'instance
-    bool operator<(const ElementGraphique& ) const;
+    virtual bool operator==(const ElementGraphique&) const; // methode const qd modfie pas l'instance
+    virtual bool operator<(const ElementGraphique& ) const;
 
-    bool operator>(const ElementGraphique& ) const;
+    virtual bool operator>(const ElementGraphique& ) const;
 
 };
 
