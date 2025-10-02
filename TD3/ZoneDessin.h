@@ -2,7 +2,7 @@
 #define ZONEDESSIN_H
 
 #include "ElementGraphique.h"
-#include <set>
+#include <map>
 using namespace std;
 
 
@@ -41,12 +41,12 @@ public:
     }
 };
 
-
+template<typename T1, typename T2>
 class ZoneDessin
 {
 private:
 
-    std::set<PEG> m_elements;
+    std::map<T1, T2> m_elements;
     int m_hauteur;
     int m_largeur;
 
@@ -64,22 +64,20 @@ public:
 
     int hauteur() const;
 
-    void ajouter(ElementGraphique *);
+    void ajouter(const T1& , const T2& );
 
-    bool enlever(const ElementGraphique &);
+    bool enlever(const T1& );
 
-    ElementGraphique * element(int) const;
 
     int nbElements() const;
 
-    friend ostream& operator<<(ostream& os, const ZoneDessin& opD);
 
-    // int indice (const ElementGraphique &) const;
-    // int indice2 (const ElementGraphique &) const;
+    template<typename U1, typename U2>
+    friend std::ostream& operator<<(std::ostream& os, const ZoneDessin<U1, U2>& opD);
 
     ElementGraphique * recherche(const ElementGraphique &) const;
     
-    void trier();
+    //void trier();
 
 
     ElementGraphique * getFirst();
@@ -88,6 +86,126 @@ public:
 
 
 
+
+template<typename T1, typename T2>
+ZoneDessin<T1, T2>::ZoneDessin(const ZoneDessin& other)
+    : m_elements(other.m_elements)
+    , m_hauteur(other.m_hauteur)
+    , m_largeur(other.m_largeur)
+{
+}
+
+template<typename T1, typename T2>
+ZoneDessin<T1, T2>::ZoneDessin(int h, int l)
+    : m_elements()
+    , m_hauteur(h)
+    , m_largeur(l)
+{
+}
+
+
+template<typename T1, typename T2>
+ZoneDessin<T1, T2>::~ZoneDessin() { }
+
+template<typename T1, typename T2>
+void ZoneDessin<T1, T2>::dimensionner(int h, int l)
+{
+    m_hauteur = h;
+    m_largeur = l;
+}
+
+template<typename T1, typename T2>
+int ZoneDessin<T1, T2>::largeur() const
+{
+    return m_largeur;
+}
+
+template<typename T1, typename T2>
+int ZoneDessin<T1, T2>::hauteur() const
+{
+    return m_hauteur;
+}
+
+template<typename T1, typename T2>
+void ZoneDessin<T1, T2>::ajouter(const T1& cle, const T2& valeur)
+{
+    m_elements[cle] = valeur;
+}
+
+template<typename T1, typename T2>
+bool ZoneDessin<T1, T2>::enlever(const T1& cle)
+{
+    auto it = m_elements.find(cle);
+    if (it != m_elements.end())
+    {
+        m_elements.erase(it);
+        return true;
+    }
+    return false;
+}
+
+
+template<typename T1, typename T2>
+int ZoneDessin<T1, T2>::nbElements() const
+{
+    return static_cast<int>(m_elements.size());
+}
+
+
+template<typename T1, typename T2>
+std::ostream& operator<<(std::ostream& os, const ZoneDessin<T1, T2>& opD)
+{
+    os << "Zone Dessin : largeur = " << opD.largeur() << " hauteur = ";
+    os << opD.hauteur() << " nombre d elements = " << opD.nbElements() << endl;
+    for (typename std::map<T1,T2>::const_iterator cit = opD.m_elements.begin();
+         cit != opD.m_elements.end(); cit++)
+    {
+        ElementGraphique* p = cit->first.base();
+        Cercle* pce = dynamic_cast<Cercle*>(p);
+        Carre* pca = dynamic_cast<Carre*>(p);
+        if (pce != NULL)
+        {
+            const Cercle& ce = *pce;
+            os << ce << endl;
+        }
+        else if (pca != NULL)
+        {
+            const Carre& ca = *pca;
+            os << ca << endl;
+        }
+        else
+        {
+            const ElementGraphique& e = *p;
+            os << e << endl;
+        }
+    }
+    return os;
+}
+
+
+template<typename T1, typename T2>
+ElementGraphique* ZoneDessin<T1, T2>::recherche(const ElementGraphique& elt) const
+{
+    T1 copy(&elt);
+    typename map<T1,T2>::const_iterator itFind = m_elements.find(copy);
+
+    if (itFind != m_elements.end()) {
+        return itFind->base();
+    }
+    return nullptr;  
+}
+
+// void ZoneDessin::trier(){
+//     sort(m_elements.begin(),m_elements.end(),
+//     [](const PEG& a, const PEG& b) {
+//                   return a < b;});
+// }
+
+template<typename T1, typename T2>
+ElementGraphique* ZoneDessin<T1, T2>::getFirst()
+{
+    return m_elements.begin()->base(); 
+}
 
 
 
